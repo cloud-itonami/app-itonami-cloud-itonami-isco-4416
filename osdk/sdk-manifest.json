@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4416",
+  "ontologySha256": "0ff04ae851c187ae35ff1a309b316d23ff86faaed47669ff19822503c96ae900",
+  "ontologyMetadataSha256": "eb136ac13eb258ef94eadca1beb2ac50df2525a3876803a287604867736d9e5d",
+  "sdkTreeSha256": "ddaeaaf9b7bb9f66a2f2caa494dda534b16102bb41ab4009a844933b4e2f1017",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6274caf3da3d9b066b6b026d07d5c479a3ae2f66253c52d3d0a479962efc48c7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eec2106044f99eff29f26f10f31f4ab66150f811d0426d470a04eba5d758497c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "64cba297a03745bca62678eeec927ce5cf8fcd9980327e023e29260d997cbb17"
+    },
+    {
+      "path": "sdk/ontology/actions/approveBackgroundCheck.ts",
+      "sha256": "d307e6103bd923b44cbd455c4e5f8cf3e699c11c2ff617b5abee2e38f76f8fe1"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivatePersonnelFile.ts",
+      "sha256": "aa53792b6df4a39e6da094474a1d07089ce539693b0c10835a3874e685f8575e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPosition.ts",
+      "sha256": "afb1e277fb7304be8922e331fcffcf1a0f88a6b3bd0210cfcf0190ba219867a4"
+    },
+    {
+      "path": "sdk/ontology/actions/runGovernancePipeline.ts",
+      "sha256": "b0a11e6237254abbe16bab0d186a4ecd1e15dad9ff4693e65f5a478ee9c94fc3"
+    },
+    {
+      "path": "sdk/ontology/actions/submitOnboardingRequest.ts",
+      "sha256": "6966a8ee1f5e18f7e5da39b75357cb5dcc7ed53d69079c9898e353b9fde0fc2a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "87653db8814d109370ac890e76408d096a76bad28afaf332be241595470b4d37"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a45d6a18fec34dd04d1fb9a8f630014a3a2444a71007f5d9189f883548caae6f"
+    },
+    {
+      "path": "sdk/ontology/objects/BackgroundCheckRecord.ts",
+      "sha256": "50a8f479150c18c889a87dcae68ae34cde197bd9f6ff496549bb03e405ff7f69"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "189811d2d4e238de4c83381c425c5df8b212dbe18e88a0ded3994812da0d4033"
+    },
+    {
+      "path": "sdk/ontology/objects/OnboardingRequest.ts",
+      "sha256": "9451d039d06b0d5e5661d6d33a3701e466ff8299c9817962c5a52eefa10822ee"
+    },
+    {
+      "path": "sdk/ontology/objects/PersonnelFile.ts",
+      "sha256": "0fcb5c0d69b84ec145f37e5cdc979ab3753fed92d820fd92ab530469602203b6"
+    },
+    {
+      "path": "sdk/ontology/objects/PositionRecord.ts",
+      "sha256": "edb5a95b463f876f3861ab1bcca38ac3fc246b76989709880a225082852006e6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
