@@ -1,21 +1,16 @@
-export {
-  approveBackgroundCheck,
-  deactivatePersonnelFile,
-  registerPosition,
-  runGovernancePipeline,
-  submitOnboardingRequest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BackgroundCheckRecord,
-  GovernanceDecision,
-  OnboardingRequest,
-  PersonnelFile,
-  PositionRecord,
+  RepositoryAnchor,
+  Isco4416ConceptNode,
+  Isco4416CrosswalkEdge,
+  Isco4416Receipt,
+  Isco4416SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
