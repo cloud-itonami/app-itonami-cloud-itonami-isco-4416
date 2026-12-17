@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4416" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.personnelclerkrecords" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4416" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4416" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Personnel Clerk Records Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 4416 Personnel Clerks covering personnel files, onboarding, background checks, and governance decisions." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/personnel-clerk-records-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4416 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4416: cloud-itonami-isco-4416" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4416ToRepositoryAnchor",
+    "fromObject": "Isco4416SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4416ToCanonicalParent",
+    "fromObject": "Isco4416SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4416-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PersonnelFile": "entityId",
-  "PositionRecord": "entityId",
-  "OnboardingRequest": "entityId",
-  "BackgroundCheckRecord": "entityId",
-  "GovernanceDecision": "entityId"
+  "Isco4416SchemeEntry": "schemeEntryId",
+  "Isco4416ConceptNode": "conceptNodeId",
+  "Isco4416CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4416Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-onboarding-request": {
-    "objectType": "OnboardingRequest",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4416SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-background-check": {
-    "objectType": "BackgroundCheckRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco4416ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "run-governance-pipeline": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "entityId"
-  },
-  "register-position": {
-    "objectType": "PositionRecord",
-    "primaryKey": "entityId"
-  },
-  "deactivate-personnel-file": {
-    "objectType": "PersonnelFile",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4416CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

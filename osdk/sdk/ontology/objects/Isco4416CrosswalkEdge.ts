@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PositionRecord } from './PositionRecord.js';
-import type { OnboardingRequest } from './OnboardingRequest.js';
-import type { BackgroundCheckRecord } from './BackgroundCheckRecord.js';
+import type { Isco4416ConceptNode } from './Isco4416ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PersonnelFile {
+export namespace Isco4416CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeFlag'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kyushaBi'
-    | 'nyushaBi'
-    | 'shainId'
-    | 'shimei'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly personnelFile: $SingleLinkAccessor<OnboardingRequest>;
-    readonly personnelFileRef5: $SingleLinkAccessor<BackgroundCheckRecord>;
-    readonly personnelFiles: PositionRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4416ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace PersonnelFile {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +82,33 @@ export namespace PersonnelFile {
     /**
      *   property status: active
      *
-     *   display name: 'KyushaBi'
+     *   display name: 'MappingRelation'
      */
-    readonly kyushaBi: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NyushaBi'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nyushaBi: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShainId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shainId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Shimei'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shimei: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace PersonnelFile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PersonnelFile, PersonnelFile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4416CrosswalkEdge, Isco4416CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PersonnelFile.Props = keyof PersonnelFile.Props,
-  > = $Osdk.Instance<PersonnelFile, OPTIONS, K>;
+    K extends keyof Isco4416CrosswalkEdge.Props = keyof Isco4416CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4416CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PersonnelFile.Props = keyof PersonnelFile.Props,
+    K extends keyof Isco4416CrosswalkEdge.Props = keyof Isco4416CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PersonnelFile extends $ObjectTypeDefinition {
+export interface Isco4416CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PersonnelFile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4416CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PersonnelFile.ObjectSet;
-    props: PersonnelFile.Props;
-    linksType: PersonnelFile.Links;
-    strictProps: PersonnelFile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PersonnelFile';
-    description: 'A personnel record for an individual employee containing identity, position, and compliance data.';
-    displayName: 'Personnel File';
+    objectSet: Isco4416CrosswalkEdge.ObjectSet;
+    props: Isco4416CrosswalkEdge.Props;
+    linksType: Isco4416CrosswalkEdge.Links;
+    strictProps: Isco4416CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4416CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4416 concepts to external registries.';
+    displayName: 'ISCO-4416 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,30 @@ export interface PersonnelFile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      personnelFile: $ObjectMetadata.Link<OnboardingRequest, false>;
-      personnelFileRef5: $ObjectMetadata.Link<BackgroundCheckRecord, false>;
-      personnelFiles: $ObjectMetadata.Link<PositionRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4416ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface PersonnelFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface PersonnelFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KyushaBi'
+       *   display name: 'MappingRelation'
        */
-      kyushaBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NyushaBi'
+       *   display name: 'OntologyVerificationState'
        */
-      nyushaBi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShainId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shainId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Shimei'
+       *   display name: 'TargetConceptCode'
        */
-      shimei: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface PersonnelFile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PersonnelFile';
+    rid: 'ri.Isco4416CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PersonnelFile = {
+export const Isco4416CrosswalkEdge = {
   type: 'object',
-  apiName: 'PersonnelFile',
+  apiName: 'Isco4416CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PersonnelFile',
+    rid: 'ri.Isco4416CrosswalkEdge',
   },
-} satisfies PersonnelFile & { internalDoNotUseMetadata: { rid: string } } as PersonnelFile;
+} satisfies Isco4416CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4416CrosswalkEdge;

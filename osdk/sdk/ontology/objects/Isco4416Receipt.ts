@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PersonnelFile } from './PersonnelFile.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco4416SchemeEntry } from './Isco4416SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OnboardingRequest {
+export namespace Isco4416Receipt {
   export type PropertyKeys =
-    | 'completenessScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestTs'
-    | 'status'
-    | 'submittedFields'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly onboardingRequests: PersonnelFile.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4416SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletenessScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completenessScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace OnboardingRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace OnboardingRequest {
     /**
      *   property status: active
      *
-     *   display name: 'RequestTs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestTs: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'ReceiptId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedFields'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedFields: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace OnboardingRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OnboardingRequest, OnboardingRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4416Receipt, Isco4416Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OnboardingRequest.Props = keyof OnboardingRequest.Props,
-  > = $Osdk.Instance<OnboardingRequest, OPTIONS, K>;
+    K extends keyof Isco4416Receipt.Props = keyof Isco4416Receipt.Props,
+  > = $Osdk.Instance<Isco4416Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OnboardingRequest.Props = keyof OnboardingRequest.Props,
+    K extends keyof Isco4416Receipt.Props = keyof Isco4416Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OnboardingRequest extends $ObjectTypeDefinition {
+export interface Isco4416Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OnboardingRequest';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4416Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OnboardingRequest.ObjectSet;
-    props: OnboardingRequest.Props;
-    linksType: OnboardingRequest.Links;
-    strictProps: OnboardingRequest.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OnboardingRequest';
-    description: 'A request to onboard an individual into a position, subject to field-completeness and policy gates.';
-    displayName: 'Onboarding Request';
+    objectSet: Isco4416Receipt.ObjectSet;
+    props: Isco4416Receipt.Props;
+    linksType: Isco4416Receipt.Links;
+    strictProps: Isco4416Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4416Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4416.';
+    displayName: 'ISCO-4416 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface OnboardingRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      onboardingRequests: $ObjectMetadata.Link<PersonnelFile, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4416SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletenessScore'
+       *   display name: 'CanonicalTargetId'
        */
-      completenessScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface OnboardingRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface OnboardingRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestTs'
+       *   display name: 'OntologyVerificationState'
        */
-      requestTs: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'ReceiptId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedFields'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedFields: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface OnboardingRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OnboardingRequest';
+    rid: 'ri.Isco4416Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OnboardingRequest = {
+export const Isco4416Receipt = {
   type: 'object',
-  apiName: 'OnboardingRequest',
+  apiName: 'Isco4416Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OnboardingRequest',
+    rid: 'ri.Isco4416Receipt',
   },
-} satisfies OnboardingRequest & { internalDoNotUseMetadata: { rid: string } } as OnboardingRequest;
+} satisfies Isco4416Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4416Receipt;
